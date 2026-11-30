@@ -6,6 +6,12 @@ People across India sign papers they can't read: loan agreements, rent deeds, ho
 
 Built for the Scaler × Wispr Flow **Build for Bharat** hackathon, Round 2.
 
+![Bolke Sign screens: home, spoken risk warnings, voice Q&A with Wispr Flow, spoken consent](docs/screens.png)
+
+| Warnings spoken first | Answers from the document |
+|---|---|
+| ![Risk warnings](docs/2_risks.png) | ![Voice answer](docs/5_answer.png) |
+
 ---
 
 ## Features
