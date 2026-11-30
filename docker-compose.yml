@@ -1,0 +1,15 @@
+services:
+  bolke-sign:
+    build: .
+    container_name: bolke-sign
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      # Optional AI keys. The app starts and works without them (offline rule-based mode).
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.5-flash}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OPENAI_BASE_URL=${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o-mini}
+    restart: unless-stopped

@@ -1,0 +1,12 @@
+{
+  "name": "Bolke Sign · बोलके साइन",
+  "short_name": "Bolke Sign",
+  "description": "Understand any document before you sign it, just by speaking and listening.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#2b2d7c",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

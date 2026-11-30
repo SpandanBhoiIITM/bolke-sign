@@ -1,0 +1,13 @@
+{
+  "name": "bolke-sign",
+  "version": "1.0.0",
+  "description": "Voice-first app that helps people in India understand any document before signing it.",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/analyzer.test.js"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}

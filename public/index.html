@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#2b2d7c" />
+  <meta name="description" content="Bolke Sign: understand any document before you sign it, just by speaking and listening." />
+  <title>Bolke Sign · बोलके साइन</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" id="homeBtn" aria-label="Home">
+      <img src="/icon.svg" alt="" width="32" height="32" />
+      <span><b>Bolke Sign</b><small>बोलके साइन</small></span>
+    </button>
+    <div class="topbar-right">
+      <select id="langSelect" aria-label="Language / भाषा"></select>
+      <button class="icon-btn" id="sizeBtn" aria-label="Text size">A+</button>
+      <button class="icon-btn" id="receiptsBtn" aria-label="Receipts">🧾</button>
+    </div>
+  </header>
+
+  <div id="modeBadge" class="mode-badge" hidden></div>
+
+  <main id="app">
+    <!-- LANGUAGE PICKER -->
+    <section id="screen-lang" class="screen">
+      <h2 class="lang-title" id="langTitle">भाषा चुनें · Choose language</h2>
+      <div class="lang-grid" id="langGrid"></div>
+    </section>
+
+    <!-- HOME -->
+    <section id="screen-home" class="screen active">
+      <div class="greet-card">
+        <button class="speaker" id="greetSpeak" aria-label="Listen">🔊</button>
+        <p id="greetText"></p>
+      </div>
+
+      <div class="steps3" id="steps3"></div>
+
+      <button class="big-btn camera" id="cameraBtn">
+        <span class="big-icon">📷</span>
+        <span id="cameraLabel"></span>
+      </button>
+      <input type="file" id="fileInput" accept="image/*" capture="environment" multiple hidden />
+
+      <button class="big-btn mic-home" id="homeMicBtn">
+        <span class="big-icon">🎙️</span>
+        <span id="homeMicLabel"></span>
+      </button>
+
+      <h3 class="section-title" id="samplesTitle"></h3>
+      <div class="samples" id="samples"></div>
+
+      <details class="dev-box">
+        <summary id="pasteSummary"></summary>
+        <textarea id="pasteText" rows="6" placeholder="Paste document text here..."></textarea>
+        <button class="small-btn" id="pasteGo">▶︎</button>
+      </details>
+    </section>
+
+    <!-- PROCESSING -->
+    <section id="screen-processing" class="screen">
+      <div class="thumbs" id="thumbs"></div>
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="processing-text" id="processingText"></p>
+      <button class="small-btn" id="retakeBtn" hidden></button>
+    </section>
+
+    <!-- RESULT -->
+    <section id="screen-result" class="screen">
+      <div class="doc-head">
+        <div class="doc-icon" id="docIcon">📄</div>
+        <div>
+          <h2 id="docTitle"></h2>
+          <p class="parties" id="docParties"></p>
+        </div>
+      </div>
+
+      <div id="riskBanner" class="risk-banner"></div>
+
+      <div class="controls">
+        <button class="ctrl" id="replayBtn">🔁 <span id="replayLabel"></span></button>
+        <button class="ctrl" id="speedBtn">🐢 <span id="speedLabel"></span></button>
+      </div>
+
+      <h3 class="section-title" id="risksTitle"></h3>
+      <div id="riskList" class="risk-list"></div>
+
+      <div id="moneyWrap" hidden>
+        <h3 class="section-title" id="moneyTitle"></h3>
+        <div id="moneyGrid" class="money-grid"></div>
+      </div>
+
+      <h3 class="section-title" id="summaryTitle"></h3>
+      <div class="summary-card" id="summaryText"></div>
+
+      <div id="askWrap" hidden>
+        <h3 class="section-title" id="questionsTitle"></h3>
+        <div class="ask-card">
+          <ol id="askList"></ol>
+          <button class="small-btn" id="playQuestionsBtn"></button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="action family" id="familyBtn">👨‍👩‍👧 <span id="familyLabel"></span></button>
+        <button class="action sign" id="signBtn">✍️ <span id="signLabel"></span></button>
+      </div>
+
+      <details class="doc-view" id="docView">
+        <summary id="docViewLabel"></summary>
+        <div id="docText" class="doc-text"></div>
+      </details>
+
+      <div id="chat" class="chat" aria-live="polite"></div>
+
+      <div id="confirmBar" class="confirm-bar" hidden>
+        <p id="confirmText"></p>
+        <div>
+          <button class="yes" id="confirmYes">✓ <span id="yesLabel"></span></button>
+          <button class="no" id="confirmNo">✗ <span id="noLabel"></span></button>
+        </div>
+      </div>
+
+      <div id="chips" class="chips" hidden>
+        <p id="chipsTitle"></p>
+        <div id="chipList"></div>
+      </div>
+
+      <div class="wispr-box">
+        <label for="typeInput" id="typeSummary"></label>
+        <form id="typeForm"><input id="typeInput" autocomplete="off" /><button aria-label="Ask">▶︎</button></form>
+        <p class="fine" id="wisprHint"></p>
+      </div>
+
+      <button class="small-btn new-doc" id="newDocBtn"></button>
+      <div class="mic-spacer"></div>
+    </section>
+
+    <!-- RECEIPTS -->
+    <section id="screen-receipts" class="screen">
+      <h2 id="receiptsTitle"></h2>
+      <div id="receiptList"></div>
+    </section>
+  </main>
+
+  <!-- Floating mic, visible on the result screen -->
+  <div class="mic-dock" id="micDock" hidden>
+    <p class="live-text" id="liveText"></p>
+    <button class="mic-fab" id="micBtn" aria-label="Ask by voice">🎙️</button>
+  </div>
+
+  <!-- Consent overlay -->
+  <div class="overlay" id="consentOverlay" hidden>
+    <div class="sheet">
+      <h2 id="consentTitle"></h2>
+      <p class="consent-phrase" id="consentPhrase"></p>
+      <button class="big-btn record" id="recordBtn"><span class="big-icon">⏺</span><span id="recordLabel"></span></button>
+      <audio id="consentAudio" controls hidden></audio>
+      <div class="sheet-actions">
+        <button class="small-btn primary" id="saveConsentBtn" hidden></button>
+        <button class="small-btn" id="cancelConsentBtn"></button>
+      </div>
+      <p class="fine" id="consentFine"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="/i18n.js"></script>
+  <script src="/i18n-more.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
